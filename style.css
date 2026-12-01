@@ -22,14 +22,16 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 h1, h2 { font-family: var(--display); line-height: 1; font-weight: 750; }
 
 /* Fills the screen on opening, so the first project only shows once you scroll. */
-.intro { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; padding-block: clamp(3rem, 8vh, 6rem) clamp(2.5rem, 7vh, 5rem); }
+.intro { position: relative; overflow: clip; --dot: var(--fg); }
+.intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.intro-text { position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; padding-block: clamp(3rem, 8vh, 6rem) clamp(2.5rem, 7vh, 5rem); }
 /* The picture is sized in the heading's em, so the two always scale together. */
 .greeting { display: flex; align-items: center; gap: .28em; font-size: clamp(1.875rem, 10.8vw, 9rem); }
 .greeting a { flex: none; width: 1.1em; height: 1.1em; border-radius: 50%; position: relative; top: -.12em; } /* nudged to the middle of the letters */
 .greeting a:hover { outline: 3px solid currentColor; outline-offset: 4px; }
 .greeting img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 h1 { font-size: 1em; white-space: nowrap; font-stretch: 125%; letter-spacing: -.035em; }
-.intro > p { margin-top: 1.5rem; font-size: 1.25rem; color: var(--muted); }
+.intro .tag { margin-top: 1.5rem; font-size: 1.25rem; color: var(--muted); }
 .columns { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(2.5rem, 7vw, 6rem); margin-block: auto 0; padding-top: 2.5rem; }
 .intro h2 { font: 600 1.25rem/1.3 var(--body); letter-spacing: 0; margin-bottom: 1rem; }
 .intro ul { list-style: none; padding: 0; border-bottom: 1px solid var(--line); }
@@ -43,6 +45,7 @@ h1 { font-size: 1em; white-space: nowrap; font-stretch: 125%; letter-spacing: -.
 .intro li a:hover strong { text-decoration: underline; }
 
 .project { background: var(--color); color: var(--ink); padding-block: clamp(3.5rem, 8vw, 7rem); }
+.project:last-child { padding-bottom: calc(clamp(3.5rem, 8vw, 7rem) + env(safe-area-inset-bottom, 0px)); }
 .project .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 .text { display: grid; gap: 1.25rem; }
 h2 { font-size: clamp(2.75rem, 5.2vw, 4.5rem); font-stretch: 110%; letter-spacing: -.03em; }
@@ -51,11 +54,10 @@ dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1.25rem; }
 dt { font-weight: 600; }
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: .5rem; }
 .button { background: var(--ink); color: var(--color); padding: .75rem 1.375rem; touch-action: manipulation; font-weight: 600; text-decoration: none; }
-.links a, footer a { display: inline-flex; align-items: center; min-height: 48px; }
+.links a { display: inline-flex; align-items: center; min-height: 48px; }
 .button:hover { text-decoration: underline; }
 picture img { display: block; width: 100%; height: auto; outline: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
 
-footer { padding-block: 2.5rem calc(2.5rem + env(safe-area-inset-bottom, 0px)); }
 
 @media (max-width: 52rem) {
   .project .wrap { grid-template-columns: minmax(0, 1fr); }
@@ -69,13 +71,12 @@ footer { padding-block: 2.5rem calc(2.5rem + env(safe-area-inset-bottom, 0px)); 
 
 /* Scroll animations, switched on by scroll.js */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.project, footer { position: relative; }
+.project { position: relative; }
 .animated main { position: relative; z-index: 1; }
-.animated footer { background: var(--ground); max-width: none; padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px), calc((100% - 78rem) / 2 + var(--gutter))); }
 .animated .project { overflow: clip; }
 
-/* Names, pictures and the footer fade with the scroll, both ways. */
-.animated :is(h2, picture, footer a) { opacity: var(--p, 1); }
+/* Names and pictures fade with the scroll, both ways. */
+.animated :is(h2, picture) { opacity: var(--p, 1); }
 .animated h2 { font-stretch: calc(50% + 60% * var(--p, 1)); white-space: nowrap; }
 
 .animated picture { perspective: 1200px; }

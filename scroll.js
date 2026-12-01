@@ -27,7 +27,7 @@
   document.querySelectorAll(".text > :not(h2)").forEach((node) => seen.observe(node));
 
   // Tied to scroll position: names fade in and widen, pictures fade in and tilt flat, the intro lags behind.
-  const linked = [...document.querySelectorAll(".project h2, .project picture, footer a")];
+  const linked = [...document.querySelectorAll(".project h2, .project picture")];
   const intro = document.querySelector(".intro");
   let queued = false;
 
@@ -42,6 +42,10 @@
       const range = Math.min(vh * 0.5, pageHeight - (top + scrollY));
       return Math.min(1, Math.max(0, (vh - top) / range));
     });
+    // Text near the very end may never rise high enough to trigger, so show it here.
+    if (scrollY + vh >= pageHeight - 2) {
+      document.querySelectorAll(".project:last-child .text > *").forEach((node) => node.classList.add("seen"));
+    }
     linked.forEach((node, i) => node.style.setProperty("--p", progress[i].toFixed(3)));
     // When the intro is taller than the screen, hold still until its end has been read.
     const past = scrollY - Math.max(0, intro.offsetHeight - vh);

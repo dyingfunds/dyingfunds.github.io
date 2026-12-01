@@ -11,15 +11,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..800&family=Instrument+Sans:wght@400;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=2f87379c">
+  <link rel="stylesheet" href="style.css?v=d6d2c277">
 </head>
 <body>
-  <header class="intro wrap">
+  <header class="intro">
+    <canvas aria-hidden="true"></canvas>
+    <div class="intro-text wrap">
     <div class="greeting">
       <a href="https://github.com/dyingfunds"><img src="https://avatars.githubusercontent.com/u/349081510?s=400" alt="ace on GitHub" width="400" height="400"></a>
       <h1>hi, im ace!</h1>
     </div>
-    <p>I make opensource desktop apps. Here's everything so far.</p>
+    <p class="tag">I make opensource desktop apps. Here's everything so far.</p>
     <div class="columns">
       <nav aria-labelledby="apps-title">
         <h2 id="apps-title">My apps</h2>
@@ -40,13 +42,14 @@
         </p>
       </section>
     </div>
+    </div>
   </header>
   <main id="projects">
     <noscript><p class="wrap">My projects are on <a href="https://github.com/dyingfunds">GitHub</a>.</p></noscript>
   </main>
-  <footer class="wrap"><a href="https://github.com/dyingfunds">github.com/dyingfunds</a></footer>
   <script src="projects.js?v=86af9b22"></script>
   <script src="main.js?v=3b2a0022"></script>
-  <script src="scroll.js?v=f7f96a6a"></script>
+  <script src="scroll.js?v=2500e366"></script>
+  <script src="waves.js?v=b1053650"></script>
 </body>
 </html>
