@@ -18,7 +18,7 @@ for (const p of projects) {
   if (p.still) {
     picture.append(el("source", { srcset: p.still, media: "(prefers-reduced-motion: reduce)" }));
   }
-  picture.append(el("img", { src: p.image, alt: p.alt, width: p.width, height: p.height }));
+  picture.append(el("img", { src: p.image, alt: p.alt, width: p.width, height: p.height, loading: "lazy", decoding: "async" }));
 
   const links = el("div", { className: "links" });
   if (p.download) {
