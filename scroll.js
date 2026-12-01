@@ -16,18 +16,18 @@
     line.replaceChildren(el("span", { className: "sr-only", textContent: line.textContent }), typed);
   }
 
-  // Once: text rises in as it arrives.
+  // Once: text fades and rises in as it arrives.
   const seen = new IntersectionObserver((entries) => {
     for (const { isIntersecting, target } of entries) {
       if (!isIntersecting) continue;
       target.classList.add("seen");
       seen.unobserve(target);
     }
-  }, { rootMargin: "0px 0px -8% 0px" });
+  }, { rootMargin: "0px 0px -15% 0px" });
   document.querySelectorAll(".text > :not(h2)").forEach((node) => seen.observe(node));
 
-  // Tied to scroll position: names widen, pictures tilt flat, the intro lags behind.
-  const linked = [...document.querySelectorAll(".project h2, .project picture")];
+  // Tied to scroll position: names fade in and widen, pictures fade in and tilt flat, the intro lags behind.
+  const linked = [...document.querySelectorAll(".project h2, .project picture, footer a")];
   const intro = document.querySelector(".intro");
   let queued = false;
 

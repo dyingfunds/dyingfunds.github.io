@@ -21,7 +21,7 @@ const projects = [
   },
   {
     name: "Quill",
-    tagline: "A terminal that's just a cursor.",
+    tagline: "An intuitive minimalist terminal.",
     description:
       "Quill is a small, fast, black and white terminal with no tabs, title bar or prompt. A feather draws itself when it opens, then becomes the cursor and leaves a blade-shaped trail as you type. Right-click to change nearly anything.",
     platforms: "Linux (X11)",
