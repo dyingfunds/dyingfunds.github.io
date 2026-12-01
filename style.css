@@ -54,3 +54,23 @@ footer { padding-block: 2.5rem calc(2.5rem + env(safe-area-inset-bottom, 0px)); 
   .intro li img { grid-row: span 2; }
 }
 @media (prefers-reduced-motion: reduce) { html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: auto; } }
+
+/* Scroll animations, switched on by scroll.js */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.project, footer { position: relative; }
+.animated main { position: relative; z-index: 1; }
+.animated footer { background: var(--ground); max-width: none; padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px), calc((100% - 78rem) / 2 + var(--gutter))); }
+.animated .project { overflow: clip; }
+
+.animated h2 { font-stretch: calc(50% + 60% * var(--p, 1)); white-space: nowrap; }
+
+.animated picture { perspective: 1200px; }
+.animated picture img {
+  transform-origin: 50% 100%;
+  transform: translateY(calc((1 - var(--p, 1)) * 4rem)) rotateX(calc((1 - var(--p, 1)) * 28deg)) scale(calc(.82 + .18 * var(--p, 1)));
+}
+
+.animated .text > :not(h2) { opacity: 0; translate: 0 1.75rem; transition: opacity .6s, translate .7s cubic-bezier(.2, .8, .2, 1); }
+.animated .text > .seen { opacity: 1; translate: none; }
+.typed span { opacity: 0; transition: opacity 40ms linear calc(.25s + var(--i) * 28ms); }
+.seen .typed span { opacity: 1; }

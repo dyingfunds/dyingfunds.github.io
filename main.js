@@ -43,5 +43,11 @@ for (const p of projects) {
   document.querySelector("#projects").append(section);
 }
 
-// Sections are built above, so a link straight to one has to be followed here.
-if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+// Sections are built above, so a link straight to one has to be followed here,
+// and again once fonts have loaded and settled the layout.
+function followLink() {
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  if (target) target.scrollIntoView({ behavior: "instant" });
+}
+followLink();
+addEventListener("load", followLink);
