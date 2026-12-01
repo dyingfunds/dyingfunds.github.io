@@ -43,7 +43,9 @@
       return Math.min(1, Math.max(0, (vh - top) / range));
     });
     linked.forEach((node, i) => node.style.setProperty("--p", progress[i].toFixed(3)));
-    intro.style.transform = `translateY(${Math.max(0, scrollY) * 0.35}px)`;
+    // When the intro is taller than the screen, hold still until its end has been read.
+    const past = scrollY - Math.max(0, intro.offsetHeight - vh);
+    intro.style.transform = `translateY(${Math.max(0, past) * 0.35}px)`;
   }
   function queue() {
     if (!queued) { queued = true; requestAnimationFrame(draw); }
