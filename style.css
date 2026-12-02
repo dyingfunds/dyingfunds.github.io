@@ -9,9 +9,12 @@
   --body: "Instrument Sans", system-ui, sans-serif;
   color-scheme: light dark;
 }
+/* Dark follows the device unless the visitor picked a theme with the toggle. */
 @media (prefers-color-scheme: dark) {
-  :root { --ground: #242d32; --fg: #e8eef1; --muted: #a9b8bf; --line: #435059; }
+  :root:not([data-theme="light"]) { --ground: #242d32; --fg: #e8eef1; --muted: #a9b8bf; --line: #435059; color-scheme: dark; }
 }
+:root[data-theme="dark"] { --ground: #242d32; --fg: #e8eef1; --muted: #a9b8bf; --line: #435059; color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
 
 * { box-sizing: border-box; margin: 0; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -93,3 +96,11 @@ picture img { display: block; width: 100%; height: auto; outline: 1px solid colo
 .animated .text > .seen { opacity: 1; translate: none; }
 .typed span { opacity: 0; transition: opacity 40ms linear calc(.25s + var(--i) * 28ms); }
 .seen .typed span { opacity: 1; }
+
+/* Light and dark toggle in the intro's top corner */
+.theme-toggle { position: absolute; z-index: 1; top: max(1rem, env(safe-area-inset-top, 0px)); right: max(var(--gutter), env(safe-area-inset-right, 0px)); display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 50%; background: var(--ground); color: var(--fg); cursor: pointer; transition: border-color .2s; }
+.theme-toggle:hover { border-color: var(--fg); }
+.theme-toggle:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+.theme-toggle svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.theme-toggle .moon, [data-current="dark"] .sun { display: none; }
+[data-current="dark"] .moon { display: block; }

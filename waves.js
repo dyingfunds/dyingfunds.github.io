@@ -90,6 +90,7 @@
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(intro);
   still.addEventListener("change", update);
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", layout);
+  addEventListener("themechange", layout);
   document.fonts?.ready.then(layout);
   layout();
   update();
