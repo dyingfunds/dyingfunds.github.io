@@ -9,10 +9,6 @@
   const CLEAR = 10;   // px around text with no bright dots
   const FADE = 70;    // px over which they come back, less on narrow screens
   const LEVELS = 10;  // dots are drawn in batches of equal brightness
-  // The mouse pushes dots aside and lights them up; a click sends a ring outwards.
-  const REACH = 130;
-  const pointer = { x: 0, y: 0, tx: 0, ty: 0, strength: 0, target: 0 };
-  const rings = [];
   let dots = [], width = 0, height = 0, color = "", visible = true, frame = 0, last = 0;
 
   function textBoxes() {
@@ -55,38 +51,15 @@
   }
 
   function paint(t) {
-    // Ease toward the real mouse position so the dots follow smoothly.
-    pointer.x += (pointer.tx - pointer.x) * 0.25;
-    pointer.y += (pointer.ty - pointer.y) * 0.25;
-    pointer.strength += (pointer.target - pointer.strength) * 0.12;
-    for (let i = rings.length - 1; i >= 0; i--) if (t - rings[i].start > 1.6) rings.splice(i, 1);
-
     const batches = Array.from({ length: LEVELS }, () => []);
     for (const [x, y, room] of dots) {
       // Two long waves crossing at different speeds, so it never visibly repeats.
       const a = Math.sin(x * 0.0075 + y * 0.004 - t * 0.9);
       const b = Math.sin(x * -0.004 + y * 0.011 - t * 0.6);
       const lift = (a + b) / 4 + 0.5; // 0 in the trough, 1 on the crest
-      let px = x, py = y - (lift - 0.5) * 16 * room, boost = 0;
-
-      const dx = x - pointer.x, dy = y - pointer.y, d = Math.hypot(dx, dy);
-      if (pointer.strength > 0.01 && d < REACH) {
-        const near = (1 - d / REACH) ** 2 * pointer.strength;
-        px += (dx / (d || 1)) * near * 22;
-        py += (dy / (d || 1)) * near * 22;
-        boost += near;
-      }
-      for (const ring of rings) {
-        const age = t - ring.start;
-        const off = Math.abs(Math.hypot(x - ring.x, y - ring.y) - age * 420);
-        if (off < 40) boost += (1 - off / 40) * (1 - age / 1.6);
-      }
-
-      // Near the text the effect stays faint, so the words keep the attention.
-      boost = Math.min(1, boost) * Math.max(room, 0.25);
-      const glow = Math.min(1, room * (0.2 + 0.8 * lift * lift) + boost);
+      const glow = room * (0.2 + 0.8 * lift * lift);
       const level = Math.min(LEVELS - 1, Math.floor(glow * LEVELS));
-      batches[level].push(px, py, 0.9 + 2 * lift * room + 1.6 * boost);
+      batches[level].push(x, y - (lift - 0.5) * 16 * room, 0.9 + 2 * lift * room);
     }
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = color;
@@ -103,9 +76,7 @@
 
   function tick(now) {
     frame = requestAnimationFrame(tick);
-    // About 30 frames a second is plenty for the slow wave; the mouse gets every frame.
-    const busy = pointer.strength > 0.01 || pointer.target || rings.length;
-    if (!busy && now - last < 30) return;
+    if (now - last < 30) return; // about 30 frames a second is plenty for a slow wave
     last = now;
     paint(now / 1000);
   }
@@ -114,24 +85,6 @@
     cancelAnimationFrame(frame);
     if (visible && !still.matches) frame = requestAnimationFrame(tick);
   }
-
-  function aim(event) {
-    const box = intro.getBoundingClientRect();
-    pointer.tx = event.clientX - box.left;
-    pointer.ty = event.clientY - box.top;
-  }
-  intro.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse") return; // fingers scroll the page instead
-    if (!pointer.target) { aim(event); pointer.x = pointer.tx; pointer.y = pointer.ty; }
-    aim(event);
-    pointer.target = 1;
-  });
-  intro.addEventListener("pointerleave", () => { pointer.target = 0; });
-  intro.addEventListener("pointerdown", (event) => {
-    if (event.target.closest("a") || still.matches) return;
-    aim(event);
-    rings.push({ x: pointer.tx, y: pointer.ty, start: performance.now() / 1000 });
-  });
 
   new ResizeObserver(layout).observe(intro);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(intro);
