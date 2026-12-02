@@ -3,6 +3,24 @@
 // still (optional) replaces an animated image for people who turn motion off.
 const projects = [
   {
+    name: "Redpoint",
+    tagline: "Every ThinkPad setting in one window.",
+    description:
+      "Battery charge limits, power profile, fan, TrackPoint and lights, all in one small window. Changes apply straight away and come back after a restart or sleep. Only what your ThinkPad has shows up, and it gets along with TLP.",
+    platforms: "Linux (X11/Wayland)",
+    builtWith: "Rust",
+    color: "#101010",
+    ink: "#f2f2f2",
+    logo: "images/redpoint-logo.svg",
+    image: "images/redpoint.png",
+    width: 820,
+    height: 560,
+    alt: "Redpoint's Battery section, with charge limits set to 75–80% and battery health",
+    repo: "https://github.com/dyingfunds/Redpoint",
+    download: "https://github.com/dyingfunds/Redpoint#installing",
+    downloadLabel: "How to install",
+  },
+  {
     name: "MrTyper",
     tagline: "Types your script like a person would.",
     description:
