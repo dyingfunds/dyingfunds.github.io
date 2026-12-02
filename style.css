@@ -32,7 +32,7 @@ h1, h2 { font-family: var(--display); line-height: 1; font-weight: 750; }
 .greeting img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 h1 { font-size: 1em; white-space: nowrap; font-stretch: 125%; letter-spacing: -.035em; }
 .intro .tag { margin-top: 1.5rem; font-size: 1.25rem; color: var(--muted); }
-.columns { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(2.5rem, 7vw, 6rem); margin-block: auto 0; padding-top: 2.5rem; }
+.columns { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(2.5rem, 7vw, 6rem); margin-block: auto; /* centred in the space below the greeting */ padding-top: 2.5rem; }
 .intro h2 { font: 600 1.25rem/1.3 var(--body); letter-spacing: 0; margin-bottom: 1rem; }
 .intro ul { list-style: none; padding: 0; border-bottom: 1px solid var(--line); }
 .intro li { border-top: 1px solid var(--line); }
