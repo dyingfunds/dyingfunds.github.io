@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>ace</title>
   <rect width="64" height="64" rx="15" fill="#242d32"/>
-  <path fill="#f2f6f8" d="M32 4C27 14 8 22 8 35c0 8 6 12.500 12 12.500 5 0 9-2.500 12-7 3 4.500 7 7 12 7 6 0 12-4.500 12-12.500C56 22 37 14 32 4Z"/>
-  <path fill="#ffc93c" stroke="#242d32" stroke-width="4" paint-order="stroke" d="M27.500 29h9v31h-9z"/>
+  <path fill="#f2f6f8" d="M32 8C29 15 21 21 15 26.5 11.5 30 10 33 10 36.5 10 42.5 14.5 47 20.5 47 25 47 29 44.5 32 40.5 35 44.5 39 47 43.5 47 49.5 47 54 42.5 54 36.5 54 33 52.5 30 49 26.5 43 21 35 15 32 8Z"/>
+  <path fill="#ffc93c" stroke="#242d32" stroke-width="3" stroke-linejoin="round" paint-order="stroke" d="M32 34C32 44 29 50.5 22 56H42C35 50.5 32 44 32 34Z"/>
 </svg>
