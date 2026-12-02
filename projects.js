@@ -24,7 +24,7 @@ const projects = [
     tagline: "An intuitive minimalist terminal.",
     description:
       "Quill is a small, fast, black and white terminal with no tabs, title bar or prompt. A feather draws itself when it opens, then becomes the cursor and leaves a blade-shaped trail as you type. Right-click to change nearly anything.",
-    platforms: "Linux (X11)",
+    platforms: "Linux (X11/Wayland)",
     builtWith: "Rust",
     color: "#0a0a0a",
     ink: "#f2f2f2",
