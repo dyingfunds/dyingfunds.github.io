@@ -39,6 +39,24 @@ const projects = [
     downloadLabel: "How to install",
   },
   {
+    name: "Lutra",
+    tagline: "A terminal assistant that knows your Linux.",
+    description:
+      "Ask about your system in plain words. Lutra, a river otter, checks your distro, logs, config files and packages before it answers, and can run commands for you. Anything risky waits until you type yes. Use it with DeepSeek, OpenAI, Anthropic, Gemini or a local model.",
+    platforms: "Linux",
+    builtWith: "Python",
+    color: "#2bb3a3",
+    ink: "#0d1f1d",
+    logo: "images/lutra-logo.svg",
+    image: "images/lutra.png",
+    width: 1230,
+    height: 718,
+    alt: "Lutra in a terminal: it runs uptime by itself, then asks for yes before a sudo command",
+    repo: "https://github.com/dyingfunds/lutra",
+    download: "https://github.com/dyingfunds/lutra#install",
+    downloadLabel: "How to install",
+  },
+  {
     name: "Redpoint",
     tagline: "Every ThinkPad setting in one window.",
     description:

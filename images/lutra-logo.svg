@@ -1,0 +1,9 @@
+<svg width="512" height="512" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <title>Lutra</title>
+  <!-- Lutra's face, :3, in river teal on a terminal-dark tile. Drawn as shapes so no font is needed. -->
+  <rect width="64" height="64" rx="15" fill="#1e1e2e"/>
+  <circle cx="21" cy="25" r="3.6" fill="#2bb3a3"/>
+  <circle cx="21" cy="39" r="3.6" fill="#2bb3a3"/>
+  <path d="M30 22.5 C31.6 19.6 34.4 18 37.6 18 C42 18 45 20.9 45 24.8 C45 28.8 41.9 31.6 37.6 31.8 C42.4 32 46 35.1 46 39.4 C46 43.8 42.5 47 37.8 47 C34.2 47 31.3 45.3 29.6 42.4"
+        fill="none" stroke="#2bb3a3" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
