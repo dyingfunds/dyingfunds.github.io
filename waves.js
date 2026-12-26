@@ -14,7 +14,7 @@
   function textBoxes() {
     const origin = intro.getBoundingClientRect();
     const boxes = [];
-    for (const node of intro.querySelectorAll(".greeting img, h1, .tag, h2, #index a > *, .facts li, .discord")) {
+    for (const node of intro.querySelectorAll(".greeting img, h1, .tag, h2, #index a > *, .facts li, .discord, .to-wallpapers, .back")) {
       // A range measures the words themselves, not the full-width box they sit in.
       const range = document.createRange();
       range.selectNodeContents(node);

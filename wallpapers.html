@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#dfe6ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#242d32" media="(prefers-color-scheme: dark)">
+  <script>
+    // Apply a saved theme before anything is drawn, so the page never flashes the other one.
+    try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+  </script>
+  <title>Wallpapers · ace</title>
+  <meta name="description" content="A collection of ace's favourite wallpapers.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..800&family=Instrument+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css?v=6dc89f41">
+</head>
+<body>
+  <header class="intro">
+    <canvas aria-hidden="true"></canvas>
+    <button class="theme-toggle" type="button" hidden>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></svg>
+    </button>
+    <div class="page-head wrap">
+      <a class="back" href="./">← Back home</a>
+      <h1>wallpapers</h1>
+      <p class="tag">Some of my favourites ive found. Click one to open it full size!</p>
+    </div>
+  </header>
+  <main class="wrap">
+  <!-- To add one: copy an <li>. --ratio is the picture's width divided by its height. -->
+  <ul class="wallpapers">
+    <li style="--ratio: 1.778">
+      <a href="https://raw.githubusercontent.com/dyingfunds/Wallpapers/main/frosted-forest.png">
+        <img src="images/wallpapers/frosted-forest.webp" alt="Fog drifting over a hillside of frost-covered trees" width="1200" height="675" loading="lazy" decoding="async">
+        <strong>Frosted forest</strong> <span>1920 × 1080</span>
+      </a>
+    </li>
+    <li style="--ratio: 1.778">
+      <a href="https://raw.githubusercontent.com/dyingfunds/Wallpapers/main/foggy-hills.png">
+        <img src="images/wallpapers/foggy-hills.webp" alt="Black and white photo of dark spruces on snowy hills under thick fog" width="1200" height="675" loading="lazy" decoding="async">
+        <strong>Foggy hills</strong> <span>1920 × 1080</span>
+      </a>
+    </li>
+    <li style="--ratio: 1.625">
+      <a href="https://raw.githubusercontent.com/dyingfunds/Wallpapers/main/flower-basket.jpg">
+        <img src="images/wallpapers/flower-basket.webp" alt="Old oil painting of a wicker basket full of flowers beside a glass vase" width="1200" height="738" loading="lazy" decoding="async">
+        <strong>Flower basket</strong> <span>2576 × 1585</span>
+      </a>
+    </li>
+    <li style="--ratio: 1.778">
+      <a href="https://raw.githubusercontent.com/dyingfunds/Wallpapers/main/evergreen.png">
+        <img src="images/wallpapers/evergreen.webp" alt="Close-up of a dark green evergreen branch against black" width="1200" height="675" loading="lazy" decoding="async">
+        <strong>Evergreen</strong> <span>1920 × 1080</span>
+      </a>
+    </li>
+    <li style="--ratio: 1.500">
+      <a href="https://raw.githubusercontent.com/dyingfunds/Wallpapers/main/forest-light.jpg">
+        <img src="images/wallpapers/forest-light.webp" alt="Golden sunlight coming through tall trees in a green forest" width="1200" height="800" loading="lazy" decoding="async">
+        <strong>Forest light</strong> <span>2576 × 1717</span>
+      </a>
+    </li>
+    <li style="--ratio: 1.500">
+      <a href="https://raw.githubusercontent.com/dyingfunds/Wallpapers/main/misty-pines.jpg">
+        <img src="images/wallpapers/misty-pines.webp" alt="Dark green pine forest with mist rolling over the top" width="1200" height="800" loading="lazy" decoding="async">
+        <strong>Misty pines</strong> <span>2576 × 1717</span>
+      </a>
+    </li>
+    <li style="--ratio: 1.778">
+      <a href="https://raw.githubusercontent.com/dyingfunds/Wallpapers/main/autumn-fog.jpg">
+        <img src="images/wallpapers/autumn-fog.webp" alt="Orange autumn trees among dark pines in hazy light" width="1200" height="675" loading="lazy" decoding="async">
+        <strong>Autumn fog</strong> <span>2576 × 1449</span>
+      </a>
+    </li>
+    <li style="--ratio: 1.778">
+      <a href="https://raw.githubusercontent.com/dyingfunds/Wallpapers/main/snowy-slope.png">
+        <img src="images/wallpapers/snowy-slope.webp" alt="Steep slope of tall, snow-dusted evergreens fading into fog" width="1200" height="675" loading="lazy" decoding="async">
+        <strong>Snowy slope</strong> <span>1920 × 1080</span>
+      </a>
+    </li>
+    <li style="--ratio: 1.471">
+      <a href="https://raw.githubusercontent.com/dyingfunds/Wallpapers/main/watermelon-tigers.jpg">
+        <img src="images/wallpapers/watermelon-tigers.webp" alt="Illustration of green striped tigers hatching out of floating watermelons" width="900" height="612" loading="lazy" decoding="async">
+        <strong>Watermelon tigers</strong> <span>900 × 612</span>
+      </a>
+    </li>
+    <li style="--ratio: 1.420">
+      <a href="https://raw.githubusercontent.com/dyingfunds/Wallpapers/main/peep-show.jpg">
+        <img src="images/wallpapers/peep-show.webp" alt="Vintage Japanese illustration of children looking through a wall at a tiger and other animals" width="900" height="634" loading="lazy" decoding="async">
+        <strong>Peep show</strong> <span>900 × 634</span>
+      </a>
+    </li>
+  </ul>
+  <p class="credit">I didn't make these, they belong to their artists. They're all in my <a href="https://github.com/dyingfunds/Wallpapers">Wallpapers repo</a> too.</p>
+  </main>
+  <script src="waves.js?v=45b4196a"></script>
+  <script src="theme.js?v=91658225"></script>
+</body>
+</html>

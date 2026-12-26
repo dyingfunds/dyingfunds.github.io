@@ -4,5 +4,5 @@
 cd "$(dirname "$0")" || exit 1
 for f in style.css projects.js main.js scroll.js waves.js theme.js; do
   v=$(sha256sum "$f" | cut -c1-8)
-  sed -i -E "s#\"$f(\?v=[0-9a-f]+)?\"#\"$f?v=$v\"#" index.html
+  sed -i -E "s#\"$f(\?v=[0-9a-f]+)?\"#\"$f?v=$v\"#" index.html wallpapers.html
 done
