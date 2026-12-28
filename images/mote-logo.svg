@@ -1,0 +1,5 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <title>mote</title>
+  <rect width="512" height="512" rx="120" fill="#000"/>
+  <path fill="#fff" d="M81 123H165L253 332L351 123H430V135L395 141V382L430 388V398H318V388L355 382V161L246 398H239L138 161V382L175 388V398H81V388L116 382V141L81 135Z"/>
+</svg>
