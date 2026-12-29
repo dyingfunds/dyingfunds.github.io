@@ -32,7 +32,7 @@ const projects = [
     image: "images/mote.png",
     width: 964,
     height: 532,
-    alt: "Mote showing its modules, its own memory use of 332 kB and part of its config file",
+    alt: "Mote showing its modules, its own memory use of 336 kB and part of its config file",
     repo: "https://github.com/dyingfunds/mote",
     download: "https://github.com/dyingfunds/mote#install",
     downloadLabel: "How to install",
